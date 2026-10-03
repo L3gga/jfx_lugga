@@ -56,7 +56,7 @@ public class ui extends Application {
 
         root.getChildren().add(numGen);
 
-
+        //SOOOOOO HIER GIT TEST
         //gives scene-graph to primaryStage
         //initialises primaryStage with range
         primaryStage.setScene(new Scene(root, 800, 800));
