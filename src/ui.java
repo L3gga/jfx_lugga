@@ -31,7 +31,7 @@ public class ui extends Application {
     public void start(Stage primaryStage){
         //sets title of the given stage
         int[] rando = new int[1];
-        primaryStage.setTitle("HALLLOOOO");
+        primaryStage.setTitle("NUMBERGENERATOR");
 
         //creates Label for number
         //creates Border for label
@@ -73,7 +73,7 @@ public class ui extends Application {
         numGen.getChildren().add(btn);
         numGen.setAlignment(Pos.CENTER);
         numGen.setSpacing(40);
-        numGen.setStyle(" -fx-background-color : black;");
+        numGen.setStyle(" -fx-background-color : #303030;");
 
         root.getChildren().add(numGen);
 
