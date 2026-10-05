@@ -13,6 +13,7 @@ import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
 import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Paint;
 
 
 
@@ -29,20 +30,39 @@ public class ui extends Application {
     @Override
     public void start(Stage primaryStage){
         //sets title of the given stage
+        int[] rando = new int[1];
         primaryStage.setTitle("HALLLOOOO");
-
-        //creates button within the stage and gives it a title aswell
-        Button btn = new Button();
-        btn.setText("this is button");
-        //creates an eventlistenr for the button that triggers an exit-function
-        btn.setOnAction( (event) -> Platform.exit());
 
         //creates Label for number
         //creates Border for label
+        String numConf = "-fx-border-color : red;" +
+                         "-fx-border-width: 2px;" +
+                         "-fx-padding: 20px;" +
+                         "-fx-font-size: 24px;" +
+                         "-fx-text-fill: #FF0000;" +
+                         "-fx-background-radius : 20px;" +
+                         "-fx-border-radius : 20";
         Label numLab = new Label();
-        numLab.setStyle("-fx-border-color: red; -fx-border-width: 2px;-fx-padding: 20px;");
-        int rando = 0;
-        numLab.setText(String.valueOf(rando));
+        numLab.setStyle(numConf);
+        numLab.setText(String.valueOf(rando[0]));
+
+
+        //creates button within the stage and gives it a title aswell
+        String buttonConf = "-fx-border-color: red;" +
+                            "-fx-border-width: 2px;" +
+                            "-fx-padding: 10px;" +
+                            "-fx-font-size : 16px;" +
+                            "-fx-background-color : #690000;" +
+                            "-fx-text-fill: #FF0000;" +
+                            "-fx-background-radius : 20px;" +
+                            "-fx-border-radius : 20";
+        Button btn = new Button();
+        btn.setText("Generate");
+        btn.setStyle(buttonConf);
+        //creates an eventlistenr for the button that triggers an exit-function
+        btn.setOnAction( (event) -> refresh(rando, numLab));
+
+
 
         //creates an elemente-grid(?)
         //stack --> arranges the elements above eachother
@@ -53,13 +73,21 @@ public class ui extends Application {
         numGen.getChildren().add(btn);
         numGen.setAlignment(Pos.CENTER);
         numGen.setSpacing(40);
+        numGen.setStyle(" -fx-background-color : black;");
 
         root.getChildren().add(numGen);
 
 
+
         //gives scene-graph to primaryStage
         //initialises primaryStage with range
-        primaryStage.setScene(new Scene(root, 800, 800));
+        primaryStage.setScene(new Scene(root, 800.0, 800.0, javafx.scene.paint.Color.BLACK));
         primaryStage.show();
+    }
+
+    public void refresh(int[] num, Label numLab){
+        num[0] = (int)(Math.random() * 101);
+        numLab.setText(String.valueOf(num[0]));
+
     }
 }
