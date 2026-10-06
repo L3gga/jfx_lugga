@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
@@ -33,7 +34,7 @@ public class ui extends Application {
         int[] rando = new int[1];
         primaryStage.setTitle("NUMBERGENERATOR");
 
-        //creates Label for number
+        //creates LABEL for number
         //creates Border for label
         String numConf = "-fx-border-color : red;" +
                          "-fx-border-width: 2px;" +
@@ -41,18 +42,19 @@ public class ui extends Application {
                          "-fx-font-size: 24px;" +
                          "-fx-text-fill: #FF0000;" +
                          "-fx-background-radius : 20px;" +
+                         "-fx-background-color : #4A4A4A;" +
                          "-fx-border-radius : 20";
         Label numLab = new Label();
         numLab.setStyle(numConf);
         numLab.setText(String.valueOf(rando[0]));
 
 
-        //creates button within the stage and gives it a title aswell
+        //creates BUTTON within the stage and gives it a title aswell
         String buttonConf = "-fx-border-color: red;" +
                             "-fx-border-width: 2px;" +
                             "-fx-padding: 10px;" +
                             "-fx-font-size : 16px;" +
-                            "-fx-background-color : #690000;" +
+                            "-fx-background-color : #4A4A4A;" +
                             "-fx-text-fill: #FF0000;" +
                             "-fx-background-radius : 20px;" +
                             "-fx-border-radius : 20";
@@ -63,17 +65,30 @@ public class ui extends Application {
         btn.setOnAction( (event) -> refresh(rando, numLab));
 
 
+        //creates a SLIDER that defines the intervall
+        Slider sld = new Slider(0, 100.0, 0);
+        sld.setShowTickLabels(true);
+        sld.setShowTickMarks(true);
+        sld.setMajorTickUnit(10.0);
+        sld.setBlockIncrement(1.0);
 
-        //creates an elemente-grid(?)
+
         //stack --> arranges the elements above eachother
+        //LAYERED-PANE AS PARENT OF STACKPANE AND BOXES?
         var root = new StackPane();
         VBox numGen = new VBox();
+        HBox configs = new HBox(100, sld,);
 
         numGen.getChildren().add(numLab);
         numGen.getChildren().add(btn);
         numGen.setAlignment(Pos.CENTER);
         numGen.setSpacing(40);
         numGen.setStyle(" -fx-background-color : #303030;");
+
+        configs.setAlignment(Pos.CENTER);
+        configs.setStyle("-fx-background-color : #303030;");
+        configs.set
+
 
         root.getChildren().add(numGen);
 
