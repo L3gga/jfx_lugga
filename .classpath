@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="output" path="bin/default"/>
+	<classpathentry output="bin/main" kind="src" path="src">
+		<attributes>
+			<attribute name="gradle_scope" value="main"/>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-27/"/>
+	<classpathentry sourcepath="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-fxml/27/a5920015ad92562594e76d6e14f1c7b6a94be689/javafx-fxml-27-sources.jar" kind="lib" path="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-fxml/27/acb44416fedc770da57e700f752a15c68b7aaa29/javafx-fxml-27-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-controls/27/4fea24841cfbd6ec08b749584846e57b1a8e7d6f/javafx-controls-27-sources.jar" kind="lib" path="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-controls/27/898d6364a187c0757d69f32e0326c2ebc5b45fc2/javafx-controls-27-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-graphics/27/716e7b0c31b9caa23a343da0b459ce43b7dc0058/javafx-graphics-27-sources.jar" kind="lib" path="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-graphics/27/365bf7306757d014922900fdf214dafc46030fb1/javafx-graphics-27-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-base/27/e49b40f76e870b30fd79e4d911db1f155ee708f/javafx-base-27-sources.jar" kind="lib" path="/home/lugger/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-base/27/13e8cb884c619256ea147b3df800df3c89def655/javafx-base-27-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+</classpath>

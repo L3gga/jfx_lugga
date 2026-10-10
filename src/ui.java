@@ -24,18 +24,18 @@ public class ui extends Application {
 
     public static void main(String[] args){
         System.out.println("das ist ein test");
-        //initiates start-process
+        // initiates start-process
         launch(args);
     }
 
     @Override
     public void start(Stage primaryStage){
-        //sets title of the given stage
+        // sets title of the given stage
         int[] rando = new int[1];
         primaryStage.setTitle("NUMBERGENERATOR");
 
-        //creates LABEL for number
-        //creates Border for label
+        // creates LABEL for number
+        // creates Border for label
         String numConf = "-fx-border-color : red;" +
                          "-fx-border-width: 2px;" +
                          "-fx-padding: 20px;" +
@@ -49,7 +49,7 @@ public class ui extends Application {
         numLab.setText(String.valueOf(rando[0]));
 
 
-        //creates BUTTON within the stage and gives it a title aswell
+        // creates BUTTON within the stage and gives it a title aswell
         String buttonConf = "-fx-border-color: red;" +
                             "-fx-border-width: 2px;" +
                             "-fx-padding: 10px;" +
@@ -61,41 +61,42 @@ public class ui extends Application {
         Button btn = new Button();
         btn.setText("Generate");
         btn.setStyle(buttonConf);
-        //creates an eventlistenr for the button that triggers an exit-function
+        // creates an eventlistenr for the button that triggers an exit-function
         btn.setOnAction( (event) -> refresh(rando, numLab));
 
-
-        //creates a SLIDER that defines the intervall
+        // creates a SLIDER that defines the intervall
         Slider sld = new Slider(0, 100.0, 0);
         sld.setShowTickLabels(true);
         sld.setShowTickMarks(true);
         sld.setMajorTickUnit(10.0);
         sld.setBlockIncrement(1.0);
 
-
-        //stack --> arranges the elements above eachother
-        //LAYERED-PANE AS PARENT OF STACKPANE AND BOXES?
+        // stack --> arranges the elements above eachother
+        // LAYERED-PANE AS PARENT OF STACKPANE AND BOXES?
         var root = new StackPane();
         VBox numGen = new VBox();
-        HBox configs = new HBox(100, sld,);
-
+        HBox conf = new HBox();
+        // VBox styling and children-setting
         numGen.getChildren().add(numLab);
         numGen.getChildren().add(btn);
+        numGen.getChildren().add(sld);
         numGen.setAlignment(Pos.CENTER);
+        numGen.setMaxWidth(200);
         numGen.setSpacing(40);
         numGen.setStyle(" -fx-background-color : #303030;");
 
-        configs.setAlignment(Pos.CENTER);
-        configs.setStyle("-fx-background-color : #303030;");
-        configs.set
+        // HBox children and styling
+        conf.setMaxHeight(200);
+        conf.setStyle(" -fx-background-color : #000000");
 
-
+        // Stackpane-styling
+        root.setStyle("-fx-background-color : #303030");
         root.getChildren().add(numGen);
+        root.getChildren().add(conf);
+        root.setAlignment(conf, Pos.BOTTOM_CENTER);
 
-
-
-        //gives scene-graph to primaryStage
-        //initialises primaryStage with range
+        // gives scene-graph to primaryStage
+        // initialises primaryStage with range
         primaryStage.setScene(new Scene(root, 800.0, 800.0, javafx.scene.paint.Color.BLACK));
         primaryStage.show();
     }
