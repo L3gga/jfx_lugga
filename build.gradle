@@ -16,7 +16,7 @@ sourceSets {
         }
         resources {
             srcDirs = ['src']
-            include '**/*.fxml'
+            include '**/*.css'
         }
     }
 }

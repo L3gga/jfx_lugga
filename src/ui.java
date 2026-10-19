@@ -34,6 +34,7 @@ public class ui extends Application {
         int[] rando = new int[1];
         primaryStage.setTitle("NUMBERGENERATOR");
 
+
         // creates LABEL for number
         // creates Border for label
         String numConf = "-fx-border-color : red;" +
@@ -47,6 +48,14 @@ public class ui extends Application {
         Label numLab = new Label();
         numLab.setStyle(numConf);
         numLab.setText(String.valueOf(rando[0]));
+
+        // creates a SLIDER that defines the intervall
+        Slider sld = new Slider(0, 100.0, 0);
+        sld.setShowTickLabels(true);
+        sld.setShowTickMarks(true);
+        sld.setMajorTickUnit(10.0);
+        sld.setBlockIncrement(1.0);
+        sld.setStyle("-fx-track-color: #2D819D; -fx-thumb-color: #FFA1A1;");
 
 
         // creates BUTTON within the stage and gives it a title aswell
@@ -62,15 +71,9 @@ public class ui extends Application {
         btn.setText("Generate");
         btn.setStyle(buttonConf);
         // creates an eventlistenr for the button that triggers an exit-function
-        btn.setOnAction( (event) -> refresh(rando, numLab));
+        btn.setOnAction( (event) -> refresh(rando, numLab, sld.getValue()));
 
-        // creates a SLIDER that defines the intervall
-        Slider sld = new Slider(0, 100.0, 0);
-        sld.setShowTickLabels(true);
-        sld.setShowTickMarks(true);
-        sld.setMajorTickUnit(10.0);
-        sld.setBlockIncrement(1.0);
-        sld.setStyle(" -fx-track-color : #000000; -fx-thumb-color : #000000;");
+
 
         // stack --> arranges the elements above eachother
         // LAYERED-PANE AS PARENT OF STACKPANE AND BOXES?
@@ -80,7 +83,6 @@ public class ui extends Application {
         // VBox styling and children-setting
         numGen.getChildren().add(numLab);
         numGen.getChildren().add(btn);
-        //numGen.getChildren().add(sld);
         numGen.setAlignment(Pos.CENTER);
         numGen.setMaxWidth(200);
         numGen.setSpacing(40);
@@ -90,6 +92,7 @@ public class ui extends Application {
         conf.setMaxHeight(200);
         conf.setStyle(" -fx-background-color : #303030");
         conf.getChildren().add(sld);
+        conf.setAlignment(Pos.CENTER);
 
         // Stackpane-styling
         root.setStyle("-fx-background-color : #303030");
@@ -99,12 +102,14 @@ public class ui extends Application {
 
         // gives scene-graph to primaryStage
         // initialises primaryStage with range
-        primaryStage.setScene(new Scene(root, 800.0, 800.0, javafx.scene.paint.Color.BLACK));
+        Scene scene = new Scene(root, 800.0, 800.0, javafx.scene.paint.Color.BLACK);
+        primaryStage.setScene(scene);
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         primaryStage.show();
     }
 
-    public void refresh(int[] num, Label numLab){
-        num[0] = (int)(Math.random() * 101);
+    public void refresh(int[] num, Label numLab, double sldVal){
+        num[0] = (int)(Math.random() * (int)sldVal + 1);
         numLab.setText(String.valueOf(num[0]));
 
     }
