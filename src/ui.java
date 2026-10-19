@@ -87,7 +87,7 @@ public class ui extends Application {
 
         // HBox children and styling
         conf.setMaxHeight(200);
-        conf.setStyle(" -fx-background-color : #000000");
+        conf.setStyle(" -fx-background-color : #303030");
 
         // Stackpane-styling
         root.setStyle("-fx-background-color : #303030");
