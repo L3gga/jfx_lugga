@@ -70,6 +70,7 @@ public class ui extends Application {
         sld.setShowTickMarks(true);
         sld.setMajorTickUnit(10.0);
         sld.setBlockIncrement(1.0);
+        sld.setStyle(" -fx-track-color : #000000; -fx-thumb-color : #000000;");
 
         // stack --> arranges the elements above eachother
         // LAYERED-PANE AS PARENT OF STACKPANE AND BOXES?
@@ -79,7 +80,7 @@ public class ui extends Application {
         // VBox styling and children-setting
         numGen.getChildren().add(numLab);
         numGen.getChildren().add(btn);
-        numGen.getChildren().add(sld);
+        //numGen.getChildren().add(sld);
         numGen.setAlignment(Pos.CENTER);
         numGen.setMaxWidth(200);
         numGen.setSpacing(40);
@@ -88,6 +89,7 @@ public class ui extends Application {
         // HBox children and styling
         conf.setMaxHeight(200);
         conf.setStyle(" -fx-background-color : #303030");
+        conf.getChildren().add(sld);
 
         // Stackpane-styling
         root.setStyle("-fx-background-color : #303030");
